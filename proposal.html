@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پروپوزال کارگاه تعاملی ریاضی و ژنتیک - رمزگشایی حیات</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: hsl(222, 47%, 6%);
+            --surface-color: rgba(30, 41, 59, 0.4);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --text-color: hsl(210, 40%, 96%);
+            --text-muted: hsl(215, 20%, 65%);
+            
+            --primary: hsl(263, 70%, 50%);
+            --primary-glow: hsla(263, 70%, 50%, 0.15);
+            --math: hsl(217, 91%, 60%);
+            --math-glow: hsla(217, 91%, 60%, 0.1);
+            --bio: hsl(142, 70%, 45%);
+            --bio-glow: hsla(142, 70%, 45%, 0.1);
+            --important: hsl(38, 92%, 50%);
+            --important-glow: hsla(38, 92%, 50%, 0.1);
+            --tip: hsl(280, 85%, 60%);
+            --tip-glow: hsla(280, 85%, 60%, 0.1);
+
+            --shadow-premium: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+            --shadow-soft: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(263, 70%, 50%, 0.08) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, hsla(217, 91%, 60%, 0.05) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, hsla(142, 70%, 45%, 0.04) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: var(--text-color);
+            line-height: 1.8;
+            font-size: 16px;
+            padding-bottom: 80px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        /* Header section */
+        header {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.8) 100%);
+            border-bottom: 1px solid var(--border-color);
+            padding: 50px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-premium);
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--math), var(--bio));
+        }
+
+        header h1 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #f8fafc, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        /* Sidebar Navigation */
+        aside {
+            position: sticky;
+            top: 40px;
+            height: fit-content;
+        }
+
+        .nav-card {
+            background: var(--surface-color);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--shadow-premium);
+        }
+
+        .nav-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-color);
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            padding: 10px 14px;
+            border-radius: 8px;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            display: block;
+            border-inline-start: 3px solid transparent;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--text-color);
+            background: rgba(255, 255, 255, 0.04);
+            border-inline-start-color: var(--primary);
+            padding-inline-start: 18px;
+        }
+
+        /* Main Content */
+        main {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        section {
+            background: var(--surface-color);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 20px; /* Space between states */
+            box-shadow: var(--shadow-premium);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        section:last-child {
+            margin-bottom: 0;
+        }
+
+        section:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            border-radius: 2px;
+        }
+
+        #proposal-info .section-title::after { background-color: var(--primary); }
+        #why-workshop .section-title::after { background-color: var(--important); }
+        #state-1 .section-title::after { background-color: var(--bio); }
+        #state-2 .section-title::after { background-color: var(--math); }
+        #state-3 .section-title::after { background-color: var(--tip); }
+        #state-4 .section-title::after { background-color: var(--bio); }
+        #tools-requirements .section-title::after { background-color: var(--primary); }
+
+        /* General Styling Elements */
+        p {
+            margin-bottom: 16px;
+        }
+
+        h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-top: 24px;
+            margin-bottom: 12px;
+            color: var(--text-color);
+        }
+
+        ul, ol {
+            margin-inline-start: 24px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* Bio/Math Tags */
+        .tag-bio {
+            color: var(--bio);
+            background: var(--bio-glow);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .tag-math {
+            color: var(--math);
+            background: var(--math-glow);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        /* Highlight & Underline */
+        mark {
+            background-color: hsla(45, 100%, 50%, 0.15);
+            color: hsl(45, 100%, 75%);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        ins {
+            text-decoration: underline;
+            text-decoration-color: var(--math);
+            text-underline-offset: 4px;
+        }
+
+        /* Alert Boxes */
+        .alert {
+            border-radius: 12px;
+            padding: 20px;
+            margin: 24px 0;
+            border-inline-start: 4px solid transparent;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .alert-important {
+            background: var(--important-glow);
+            border-inline-start-color: var(--important);
+        }
+
+        .alert-tip {
+            background: var(--tip-glow);
+            border-inline-start-color: var(--tip);
+        }
+
+        .alert h4 {
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .alert-important h4 { color: var(--important); }
+        .alert-tip h4 { color: var(--tip); }
+
+        /* Glossary Styles */
+        .glossary {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px dashed var(--border-color);
+        }
+
+        .glossary h5 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .glossary ul {
+            list-style: none;
+            margin-inline-start: 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .glossary ul {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .glossary li {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .glossary li strong {
+            color: var(--text-color);
+        }
+
+        /* Scaffolding block structures */
+        .scaffold-block {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .scaffold-header {
+            font-weight: bold;
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .scaffold-mentor { color: var(--math); }
+        .scaffold-student { color: var(--bio); }
+
+        /* Interactive Widgets style */
+        .widget-box {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 24px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .widget-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 16px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            padding-bottom: 8px;
+        }
+
+        .widget-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .widget-slider {
+            width: 200px;
+            height: 6px;
+            background: #475569;
+            outline: none;
+            border-radius: 3px;
+            -webkit-appearance: none;
+        }
+
+        .widget-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        .widget-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        .widget-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .widget-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .widget-result {
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 700;
+            padding: 12px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.04);
+        }
+
+        /* Grid for codon display */
+        .codon-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 6px;
+            margin-top: 15px;
+            max-height: 150px;
+            overflow-y: auto;
+            padding: 8px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 6px;
+        }
+
+        .codon-item {
+            font-size: 0.8rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 4px;
+            padding: 4px;
+            text-align: center;
+            color: var(--text-muted);
+            font-family: monospace;
+        }
+
+        /* Probability Multiplication Builder */
+        .prob-builder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .prob-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px 16px;
+            text-align: center;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.2s;
+        }
+
+        .prob-card.active {
+            border-color: var(--math);
+            background: var(--math-glow);
+        }
+
+        .prob-card h6 {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .prob-card p {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 0;
+            color: var(--text-color);
+        }
+
+        .prob-equation {
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 20px;
+            color: var(--math);
+        }
+
+        /* Pascal Chart styling */
+        .pascal-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 12px;
+            height: 140px; /* Height of the chart container */
+            margin-top: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .chart-bar-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            flex: 1;
+            max-width: 50px;
+            height: 100%;
+        }
+
+        .chart-bar-wrapper {
+            height: 80px; /* Fixed height for visual bar container */
+            width: 100%;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .chart-bar {
+            width: 80%;
+            background: linear-gradient(to top, var(--tip), hsla(280, 85%, 60%, 0.4));
+            border-radius: 4px 4px 0 0;
+            transition: height 0.5s ease-out;
+            height: 0px;
+        }
+
+        .chart-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        /* Sheep Table and selection styling */
+        .sheep-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .sheep-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .sheep-input-group label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .sheep-input {
+            background: rgba(0,0,0,0.3);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-color);
+            padding: 6px 10px;
+            font-size: 0.9rem;
+            outline: none;
+            width: 100%;
+            text-align: center;
+        }
+
+        .sheep-input:focus {
+            border-color: var(--bio);
+        }
+
+        /* Premium CSS Tooltip Styles for Biological terms */
+        .bio-tooltip {
+            border-bottom: 1px dashed var(--bio);
+            cursor: help;
+            position: relative;
+            color: var(--bio);
+            font-weight: 500;
+        }
+        
+        .bio-tooltip::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%) scale(0.9);
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 400;
+            white-space: normal;
+            width: 220px;
+            text-align: center;
+            box-shadow: var(--shadow-premium);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 100;
+            line-height: 1.4;
+        }
+
+        .bio-tooltip::before {
+            content: '';
+            position: absolute;
+            bottom: 115%;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 5px;
+            border-style: solid;
+            border-color: rgba(15, 23, 42, 0.95) transparent transparent transparent;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.2s ease;
+            z-index: 100;
+        }
+        
+        .bio-tooltip:hover::after,
+        .bio-tooltip:hover::before {
+            opacity: 1;
+            transform: translateX(-50%) scale(1);
+        }
+
+        /* Responsive Layout */
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            aside {
+                position: relative;
+                top: 0;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>پروپوزال کارگاه تعاملی ریاضی و ژنتیک</h1>
+        <p>رمزگشایی حیات (کد بازی با DNA)</p>
+    </header>
+
+    <div class="container">
+        <aside>
+            <div class="nav-card">
+                <h3>بخش‌های پروپوزال</h3>
+                <ul class="nav-links">
+                    <li><a href="#proposal-info" class="active">شناسنامه پروپوزال</a></li>
+                    <li><a href="#why-workshop">چرا این کارگاه؟</a></li>
+                    <li><a href="#state-1">استیت ۱: کدگذاری ژنتیکی</a></li>
+                    <li><a href="#state-2">استیت ۲: وراثت مندلی</a></li>
+                    <li><a href="#state-3">استیت ۳: توارث پیچیده</a></li>
+                    <li><a href="#state-4">استیت ۴: تغییرات جمعیت</a></li>
+                    <li><a href="#tools-requirements">پیش‌نیازها و ابزارها</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <main>
+            <!-- Section 1: Info -->
+            <section id="proposal-info">
+                <h2 class="section-title">شناسنامه پروپوزال</h2>
+                <ul style="list-style: none; margin-inline-start: 0; display: flex; flex-direction: column; gap: 10px;">
+                    <li><strong>نام کارگاه:</strong> رمزگشایی حیات (کد بازی با DNA)</li>
+                    <li><strong>رویداد هدف:</strong> مدرسه تابستانه ۱۴۰۵ - دوره متوسطه اول و دوم</li>
+                    <li><strong>طراحان اولیه:</strong> [نام طراحان]</li>
+                </ul>
+            </section>
+
+            <!-- Section 2: Why -->
+            <section id="why-workshop">
+                <h2 class="section-title">چرا این کارگاه؟</h2>
+                <div class="alert alert-important">
+                    <h4>انگیزه و فلسفه برگزاری</h4>
+                    <p>همه ما با ویژگی‌های خاصی به دنیا می‌آییم؛ رنگ چشم، قد، گروه خونی و حتی برخی رفتارهایمان حاصل یک کد مخفی به نام <span class="bio-tooltip" data-tooltip="ماده ژنتیکی درون سلول که دستورالعمل‌های حیات را در خود دارد.">DNA</span> است. اما چطور یک الفبای بسیار ساده‌ی ۴ حرفی می‌تواند کل تنوع شگفت‌انگیز حیات و <span class="bio-tooltip" data-tooltip="بلوک‌های سازنده پروتئین‌ها که اعضای بدن ما را می‌سازند (۲۰ نوع مختلف دارند).">اسیدهای آمینه</span> را رمزگذاری کند؟ چرا بعضی از ما شبیه پدربزرگمان می‌شویم در حالی که پدر و مادرمان آن صفت را ندارند؟ آیا تکامل و <span class="bio-tooltip" data-tooltip="حذف تدریجی افراد ناسازگار با محیط و بقای بیشتر افراد سازگارتر در طول زمان.">انتخاب طبیعی</span> یک «تصمیم آگاهانه» از سمت جانداران است یا یک <strong>جبر ریاضی و آماریِ ساده</strong>؟</p>
+                    <p>هدف این کارگاه این است که به بچه‌ها نشان دهد قوانین شگفت‌انگیز زیست‌شناسی و وراثت، در واقع روی ستون‌های محکم ریاضیاتی (<span class="tag-math">ترکیبیات</span>، <span class="tag-math">احتمالات مستقل</span>، <span class="tag-math">توزیع نرمال</span> و <span class="tag-math">آمار</span>) بنا شده‌اند. بچه‌ها در این کارگاه یاد می‌گیرند که چطور با ابزار ریاضی، رازهای پنهان در سلول‌هایشان را کشف کنند و بفهمند که حیات چطور به زبان ریاضی نگارش شده است.</p>
+                </div>
+            </section>
+
+            <!-- Section 3: State 1 -->
+            <section id="state-1">
+                <h2 class="section-title">استیت ۱: کدگذاری ژنتیکی (DNA Coding)</h2>
+                
+                <div class="scaffold-block">
+                    <div class="scaffold-header scaffold-mentor">آموزش پایه (توسط منتور)</div>
+                    <p>یادآوری ساده‌ی <ins>اصل ضرب در ترکیبیات</ins> به زبان ملموس (مثلاً اگر دو جایگاه خالی برای کلمه داشته باشیم و در هر کدام بتوانیم یکی از ۴ حرف DNA را بگذاریم، کلاً چند ترکیب و کلمه مختلف داریم؟).</p>
+                </div>
+
+                <div class="scaffold-block">
+                    <div class="scaffold-header scaffold-student">مسیر کشف تعاملی (توسط دانش‌آموز)</div>
+                    <ol>
+                        <li>بچه‌ها با مهره‌های رنگی (به نشانه‌ی حروف DNA) شروع به آزمایش می‌کنند. آن‌ها سعی می‌کنند با کلمات تک‌حرفی (4<sup>1</sup> = 4 حالت) آمینواسیدها را نام‌گذاری کنند که شکست می‌خورند چون فقط ۴ آمینواسید صاحب نام می‌شوند و ۱۶ تا بدون نام می‌مانند.</li>
+                        <li>سپس کدهای دوحرفی را شبیه‌سازی می‌کنند (4<sup>2</sup> = 16 حالت). هنوز ۴ آمینواسید بی‌کد مانده‌اند!</li>
+                        <li>در نهایت کدهای سه‌حرفی را فرموله می‌کنند (4<sup>3</sup> = 64 حالت) که برای ۲۰ آمینواسید کافی و زیاد است.</li>
+                    </ol>
+                </div>
+
+                <div class="alert alert-tip">
+                    <h4>لحظه فهم زیست-ریاضی</h4>
+                    <ul>
+                        <li>دانش‌آموز متوجه می‌شود که طبیعت به علت محدودیت‌های ریاضی، <strong>مجبور بوده کدهای سه‌حرفی</strong> (که در زیست به آن <span class="bio-tooltip" data-tooltip="کلمات سه حرفی در زبان سلول که از حروف DNA ساخته می‌شوند.">کدون</span> می‌گویند) بسازد تا برای همه آمینواسیدها جا داشته باشد.</li>
+                        <li>دانش‌آموز متوجه می‌شود که چون ۶۴ کد داریم و فقط ۲۰ آمینواسید، پس بعضی آمینواسیدها چند تا کد دارند (به این حالت <strong>افزونگی</strong> یا <strong>Redundancy</strong> می‌گویند). او کشف می‌کند که اگر یک حرف از کد به اشتباه تغییر کند (که به آن <span class="bio-tooltip" data-tooltip="تغییر ناگهانی در حروف DNA که می‌تواند صفت جاندار را تغییر دهد.">جهش</span> می‌گویند)، به خاطر این افزونگی هنوز احتمال دارد همان آمینواسید درست ساخته شود و سلول آسیب نبیند.</li>
+                    </ul>
+                </div>
+
+                <!-- Interactive Widget 1 -->
+                <div class="widget-box">
+                    <div class="widget-title">ابزار تعاملی: شبیه‌ساز طول کدهای ژنتیکی</div>
+                    <div class="widget-controls">
+                        <label for="codon-len">طول کلمات (حروف):</label>
+                        <input type="range" id="codon-len" min="1" max="4" value="3" class="widget-slider" oninput="updateState1Widget()">
+                        <span id="codon-len-val" style="font-weight: bold; font-size: 1.1rem; color: var(--bio);">۳</span>
+                    </div>
+                    <div class="widget-result" id="codon-result">
+                        تعداد ترکیب‌های ممکن: ۶۴ حالت (برای ۲۰ آمینواسید کافی است - افزونگی وجود دارد)
+                    </div>
+                    <div class="codon-grid" id="codon-container"></div>
+                </div>
+
+                <div class="glossary">
+                    <h5>فرهنگ واژگان زیستی این بخش (کم‌اهمیت‌تر)</h5>
+                    <ul>
+                        <li><strong>بازهای آلی:</strong> ۴ حرف الفبای DNA یعنی A, T, C, G</li>
+                        <li><strong>کدون (Codon):</strong> کلمات سه‌حرفی زبان سلول</li>
+                        <li><strong>افزونگی:</strong> وجود چند کد مختلف برای یک آمینواسید که اثر جهش‌های مخرب را کاهش می‌دهد</li>
+                        <li><strong>جهش (Mutation):</strong> تغییر ناگهانی در حروف DNA</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Section 4: State 2 -->
+            <section id="state-2">
+                <h2 class="section-title">استیت ۲: وراثت مندلی و احتمالات (Mendelian Inheritance)</h2>
+                
+                <div class="scaffold-block">
+                    <div class="scaffold-header scaffold-mentor">آموزش پایه (توسط منتور)</div>
+                    <p>منتور توضیح می‌دهد که برای هر صفت (مثلاً رنگ گلبرگ)، ما دو نسخه ژن داریم که به آن‌ها <span class="bio-tooltip" data-tooltip="نسخه‌های مختلف از یک ژن؛ مانند آلل چشم آبی در مقابل آلل چشم قهوه‌ای.">آلل</span> می‌گوییم؛ یکی را از پدر می‌گیریم و یکی را از مادر. آلل قوی‌تر را <strong>آلل غالب</strong> (با حرف بزرگ A) و آلل ضعیف‌تر را <strong>آلل مغلوب</strong> (با حرف کوچک a) نشان می‌دهیم. ترکیب این ژن‌ها در بدن ما (<span class="bio-tooltip" data-tooltip="ترکیب ژنتیکی و فرمول کتبی ژن‌های یک فرد؛ مانند aa.">ژنوتیپ</span>) سه حالت دارد: AA (غالب خالص: گل قرمز)، Aa (ناخالص: گل قرمز)، و aa (مغلوب خالص: گل سفید).</p>
+                </div>
+
+                <div class="scaffold-block">
+                    <div class="scaffold-header scaffold-student">مسیر کشف تعاملی (توسط دانش‌آموز)</div>
+                    <ul>
+                        <li><strong>گام اول (آمیزش تک‌صفتی):</strong> بچه‌ها شبیه‌سازی می‌کنند: اگر دو والد با ژنوتیپ ناخالص (Aa &times; Aa) جفت‌گیری کنند، با رسم جدول ۲×۲ <span class="bio-tooltip" data-tooltip="جدول شطرنجی ساده برای محاسبه احتمال ترکیب ژن‌ها و پیش‌بینی صفات فرزندان.">مربع پانت</span>، احتمال فرزند سفید (aa) را <mark>۱/۴ (۲۵٪)</mark> به دست می‌آورند.</li>
+                        <li><strong>گام دوم (اضافه شدن صفت دوم):</strong> <strong>با اضافه شدن صفت شکل گلبرگ</strong> (AaBb &times; AaBb)، بچه‌ها جدول بزرگتر ۴×۴ می‌کشند و احتمال فرزند مغلوب (aabb) را <mark>۱/۱۶</mark> به دست می‌آورند.</li>
+                        <li><strong>گام سوم (بن‌بست سه صفتی و میان‌بر ریاضی):</strong> برای والدین AaBbCc &times; AaBbCc، بچه‌ها متوجه می‌شوند رسم جدول ۶۴ خانه‌ای بسیار خسته‌کننده است. اینجاست که با راهنمایی منتور، پی می‌برند به ارث رسیدن هر صفت از صفت دیگر مستقل است (مانند سکه‌های مستقل).</li>
+                    </ul>
+                </div>
+
+                <div class="alert alert-tip">
+                    <h4>لحظه فهم زیست-ریاضی</h4>
+                    <p>دانش‌آموز کشف می‌کند که نیازی به جدول نیست و می‌تواند احتمالات تک‌تک صفات مستقل را در هم ضرب کند:</p>
+                    <p style="text-align: center; font-weight: bold; color: var(--math); font-size: 1.1rem; direction: ltr;">
+                        P(aa) &times; P(bb) &times; P(cc) = 1/4 &times; 1/4 &times; 1/4 = 1/64
+                    </p>
+                    <p>او قانون دوم مندل (ارث‌بری مستقل) را از طریق <span class="tag-math">قانون ضرب احتمالات مستقل</span> کشف می‌کند.</p>
+                </div>
+
+                <!-- Interactive Widget 2 -->
+                <div class="widget-box">
+                    <div class="widget-title">ابزار تعاملی: محاسبه‌گر احتمالات مستقل وراثت</div>
+                    <p style="font-size:0.85rem; text-align:center; color:var(--text-muted); margin-bottom:12px;">روی صفت‌ها کلیک کنید تا فعال/غیرفعال شوند و ضرب احتمال به روز شود</p>
+                    <div class="prob-builder">
+                        <div class="prob-card active" id="prob-a" onclick="toggleState2Trait('a')">
+                            <h6>صفت ۱ (aa)</h6>
+                            <p>۱/۴</p>
+                        </div>
+                        <div class="prob-card active" id="prob-b" onclick="toggleState2Trait('b')">
+                            <h6>صفت ۱ (bb)</h6>
+                            <p>۱/۴</p>
+                        </div>
+                        <div class="prob-card active" id="prob-c" onclick="toggleState2Trait('c')">
+                            <h6>صفت ۳ (cc)</h6>
+                            <p>۱/۴</p>
+                        </div>
+                        <div class="prob-card" id="prob-d" onclick="toggleState2Trait('d')">
+                            <h6>صفت ۴ (dd)</h6>
+                            <p>۱/۴</p>
+                        </div>
+                    </div>
+                    <div class="prob-equation" id="state-2-eq" style="direction: ltr;">
+                        1/4 &times; 1/4 &times; 1/4 = 1/64
+                    </div>
+                </div>
+
+                <div class="glossary">
+                    <h5>فرهنگ واژگان زیستی این بخش (کم‌اهمیت‌تر)</h5>
+                    <ul>
+                        <li><strong>آلل:</strong> نسخه‌های مختلف یک ژن (مثلاً آلل چشم آبی در مقابل چشم قهوه‌ای)</li>
+                        <li><strong>ژنوتیپ:</strong> فرمول ژنتیکی و ترکیب آلل‌های فرد (مثل Aa)</li>
+                        <li><strong>فنوتیپ:</strong> ظاهر فیزیکی صفت (مثل رنگ قرمز گل)</li>
+                        <li><strong>مربع پانت (Punnett Square):</strong> جدول شطرنجی برای پیش‌بینی صفات نسل بعد</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Section 5: State 3 -->
+            <section id="state-3">
+                <h2 class="section-title">استیت ۳: الگوهای توارث پیچیده (Complex Inheritance)</h2>
+                
+                <div class="scaffold-block">
+                    <div class="scaffold-header scaffold-mentor">آموزش پایه (توسط منتور)</div>
+                    <ul>
+                        <li><strong>بارزیت ناقص (جنس مو):</strong> ترکیب آلل فر (C<sup>C</sup>) و صاف (C<sup>S</sup>) <strong>موی مجعد</strong> (C<sup>C</sup>C<sup>S</sup>) را به وجود می‌آورد که حالتی بینابینی دارد.</li>
+                        <li><strong>هم‌توانی (گروه خونی ABO):</strong> آلل‌های I<sup>A</sup> و I<sup>B</sup> هم‌توان هستند (گروه AB) ولی هر دو بر آلل مغلوب i (گروه خونی O) غالبند.</li>
+                        <li><strong>بارزیت کامل (گروه خونی Rh):</strong> مثبت (R) بر منفی (r) غالب کامل است.</li>
+                        <li><strong>بیماری‌های جنسی و معمولی:</strong> معرفی کروموزوم‌های جنسی (زن XX و مرد XY) و معمولی (اتوزوم). هموفیلی (وابسته به جنس مغلوب) و کم‌خونی داسی‌شکل (اتوزومی مغلوب ss).</li>
+                    </ul>
+                </div>
+
+                <div class="scaffold-block">
+                    <div class="scaffold-header scaffold-student">مسیر کشف تعاملی (توسط دانش‌آموز)</div>
+                    <ul>
+                        <li><strong>چالش ۱ (گروه‌های خونی):</strong> بچه‌ها با تلفیق احتمالات گروه خونی ABO و Rh محاسبه می‌کنند چطور مادری با گروه خونی A مثبت (ناخالص) و پدری با گروه خونی B مثبت (ناخالص) می‌توانند فرزندی با گروه خونی O منفی یا AB مثبت داشته باشند.</li>
+                        <li><strong>چالش ۲ (کارآگاه شجره‌نامه):</strong> بچه‌ها با استفاده از <span class="bio-tooltip" data-tooltip="روش اثبات ریاضی که در آن فرض می‌کنیم نقیض حکم درست است و سپس با رسیدن به تناقض، نادرستی فرض را ثابت می‌کنیم.">برهان خلف</span> اثبات می‌کنند هموفیلی نمی‌تواند روی کروموزوم معمولی باشد (چون در شجره‌نامه فرضی فقط مردان بیمارند) و حتماً روی کروموزوم جنسی X قرار دارد.</li>
+                        <li><strong>چالش ۳ (رنگ دانه ذرت و مثلث خیام):</strong> بررسی آمیزش دو ذرت ناخالص (AaBbCc &times; AaBbCc) که رنگ دانه‌شان توسط ۳ ژن با اثر تجمعی کنترل می‌شود. بچه‌ها فراوانی ترکیب آلل‌های بزرگ (۰ تا ۶ آلل بارز) را حساب کرده و مثلث خیام-پاسکال را استخراج می‌کنند.</li>
+                    </ul>
+                </div>
+
+                <div class="alert alert-tip">
+                    <h4>لحظه فهم زیست-ریاضی</h4>
+                    <p>دانش‌آموز کشف می‌کند که این فراوانی‌ها دقیقاً با ضرایب بسط دوجمله‌ای در <strong>مثلث خیام-پاسکال</strong> منطبق است و با رسم نمودار، به یک <strong>منحنی زنگوله‌ای (توزیع نرمال)</strong> می‌رسند. او می‌فهمد که صفات طیفی (پیوسته) در طبیعت چطور از اثر تجمعی چند ژن ساده حاصل می‌شوند.</p>
+                </div>
+
+                <!-- Interactive Widget 3 -->
+                <div class="widget-box">
+                    <div class="widget-title">ابزار تعاملی: مدل توزیع چندژنی ذرت (مثلث خیام-پاسکال)</div>
+                    <div class="widget-controls">
+                        <label for="gene-count">تعداد ژن‌های مؤثر:</label>
+                        <input type="range" id="gene-count" min="1" max="4" value="3" class="widget-slider" oninput="updateState3Widget()">
+                        <span id="gene-count-val" style="font-weight: bold; font-size: 1.1rem; color: var(--tip);">۳ ژن (۶ آلل)</span>
+                    </div>
+                    <div class="pascal-chart" id="pascal-chart-container"></div>
+                    <div style="font-size:0.8rem; text-align:center; color:var(--text-muted); margin-top:8px;">تعداد ترکیب‌های ژنتیکی تشکیل دهنده توزیع نرمال</div>
+                </div>
+
+                <div class="glossary">
+                    <h5>فرهنگ واژگان زیستی این بخش (کم‌اهمیت‌تر)</h5>
+                    <ul>
+                        <li><strong>بارزیت ناقص (Incomplete Dominance):</strong> ایجاد فنوتیپ بینابینی (مخلوط) در حالت ناخالص</li>
+                        <li><strong>هم‌توانی (Codominance):</strong> بروز همزمان و کامل دو آلل در فنوتیپ (بدون مخلوط شدن)</li>
+                        <li><strong>اتوزوم:</strong> کروموزوم‌های معمولی غیرجنسی که در زن و مرد یکسان است</li>
+                        <li><strong>برهان خلف:</strong> روش اثبات ریاضی با فرض ابطال فرض مخالف</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Section 6: State 4 -->
+            <section id="state-4">
+                <h2 class="section-title">استیت ۴: تغییرات جمعیت و سازگاری (Population Genetics)</h2>
+                
+                <div class="scaffold-block">
+                    <div class="scaffold-header scaffold-mentor">آموزش پایه (توسط منتور)</div>
+                    <p>تعریف <span class="bio-tooltip" data-tooltip="مجموعه کل ژن‌ها و آلل‌های موجود در تمام افراد یک جمعیت.">خزانه ژنی</span>، <span class="bio-tooltip" data-tooltip="سهم و درصد حضور یک آلل خاص در کل خزانه ژنی جمعیت.">فراوانی آللی</span> (p و q که مجموعشان ۱ است)، و توضیح اینکه «سازگاری» صفتی است که شانس زنده ماندن را افزایش می‌دهد و صفتی نسبی و وابسته به محیط جغرافیایی است.</p>
+                </div>
+
+                <div class="scaffold-block">
+                    <div class="scaffold-header scaffold-student">مسیر کشف تعاملی (توسط دانش‌آموز)</div>
+                    <ul>
+                        <li><strong>بخش الف (پروانه‌ها و انتخاب جهت‌دار):</strong> بچه‌ها جمعیت اولیه پروانه را بررسی می‌کنند (۳۶ تیره AA، ۴۸ متوسط Aa و ۱۶ روشن aa). آن‌ها فراوانی آلل تیره A (فراوانی p = 0.6) و روشن a (فراوانی q = 0.4) را حساب می‌کنند. سپس با سیاه شدن تنه درختان، بقای روشن‌ها به ۲۵٪ کاهش می‌یابد. بچه‌ها بازماندگان را محاسبه کرده و کشف می‌کنند فراوانی آلل تیره به p' = 0.68 جابجا شده است.</li>
+                        <li><strong>بخش ب (انتخاب متوازن - داسی‌شکل و مالاریا):</strong> در مناطق مالاریاخیز، افراد سالم (Hb<sup>A</sup>Hb<sup>A</sup>) از بیماری کشنده مالاریا می‌میرند و افراد با کم‌خونی داسی‌شکل شدید (Hb<sup>S</sup>Hb<sup>S</sup>) از کم‌خونی می‌میرند. اما افراد ناخالص (Hb<sup>A</sup>Hb<sup>S</sup>) هم به مالاریا مقاومند و هم کم‌خونی شدید ندارند. بچه‌ها با حساب و کتاب ریاضی کشف می‌کنند چطور این <strong>مزیت افراد ناخالص</strong> ( Heterozygote Advantage) باعث حفظ آلل مرگبار S در خزانه ژنی می‌شود.</li>
+                        <li><strong>بخش ج (سازگاری نسبی در دو اقلیم - گوسفندان پشمالو و کم‌پشم):</strong> یک جمعیت گوسفند با تنوع پشم (پشمالو WW/Ww و کم‌پشم ww) در دو منطقه رها می‌شوند. بچه‌ها فراوانی آلل W (پشمالو) را در هر دو منطقه حساب می‌کنند و متوجه می‌شوند آلل W در کوهستان سرد زیاد شده و در کویر گرم رو به نابودی می‌رود.</li>
+                    </ul>
+                </div>
+
+                <div class="alert alert-tip">
+                    <h4>لحظه فهم زیست-ریاضی</h4>
+                    <ul>
+                        <li>دانش‌آموز کشف می‌کند که تکامل یک تصمیم هوشمندانه توسط حیوان نیست، بلکه صرفاً یک <strong>فیلتر آماریِ گریزناپذیر</strong> (تفاوت در احتمال بقا) در پاسخ به شرایط جغرافیا است.</li>
+                        <li>او درک می‌کند که هیچ ژنوتیپی «مطلقاً برتر و کامل» وجود ندارد؛ سازگاری کاملاً به محیط جغرافیایی وابسته است (مثال گوسفندها).</li>
+                    </ul>
+                </div>
+
+                <!-- Interactive Widget 4 -->
+                <div class="widget-box">
+                    <div class="widget-title">ابزار تعاملی: شبیه‌ساز خزانه ژنی گوسفندان در دو اقلیم</div>
+                    <div class="sheep-grid">
+                        <div class="sheep-input-group">
+                            <label for="surv-ww">بقای پشمالو (WW):</label>
+                            <input type="number" id="surv-ww" class="sheep-input" value="1.0" min="0" max="1" step="0.1" onchange="runState4Widget()">
+                        </div>
+                        <div class="sheep-input-group">
+                            <label for="surv-wW">بقای متوسط (Ww):</label>
+                            <input type="number" id="surv-wW" class="sheep-input" value="1.0" min="0" max="1" step="0.1" onchange="runState4Widget()">
+                        </div>
+                        <div class="sheep-input-group">
+                            <label for="surv-w">بقای کم‌پشم (ww):</label>
+                            <input type="number" id="surv-w" class="sheep-input" value="0.2" min="0" max="1" step="0.1" onchange="runState4Widget()">
+                        </div>
+                    </div>
+                    <div class="widget-controls">
+                        <button class="widget-btn" onclick="setSheepClimate('cold')">کوهستان سرد</button>
+                        <button class="widget-btn" style="background:#d97706" onclick="setSheepClimate('hot')">کویر گرم</button>
+                    </div>
+                    <div class="widget-result" id="sheep-result">
+                        فراوانی آلل پشمالو (W) از ۶۰٪ به ۷۲٪ تغییر یافت.
+                    </div>
+                </div>
+
+                <div class="glossary">
+                    <h5>فرهنگ واژگان زیستی این بخش (کم‌اهمیت‌تر)</h5>
+                    <ul>
+                        <li><strong>خزانه ژنی:</strong> کل آلل‌های موجود در یک جمعیت</li>
+                        <li><strong>فراوانی آللی:</strong> سهم و درصد حضور یک آلل در خزانه ژنی جمعیت</li>
+                        <li><strong>مزیت افراد ناخالص:</strong> بقای بیشتر ترکیب‌های مختلط که باعث حفظ تنوع ژنتیکی می‌شود</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Section 7: Tools -->
+            <section id="tools-requirements">
+                <h2 class="section-title">پیش‌نیازها و ابزارهای مورد نیاز کارگاه</h2>
+                
+                <h4>پیش‌نیاز دانش‌آموزان</h4>
+                <p>آشنایی اولیه با ضرب کسرها، درصدگیری و مفهوم احتمال ساده (در حد پرتاب سکه).</p>
+
+                <h4>پیش‌نیاز منتورها</h4>
+                <p>تسلط به مفاهیم ژنتیک دبیرستانی (مندلی، بارزیت ناقص، هم‌توانی، وراثت وابسته به جنس و شجره‌نامه) و نحوه انتقال گروه‌های خونی.</p>
+
+                <h4>ابزارهای فیزیکی مورد نیاز کارگاه</h4>
+                <ul>
+                    <li>مهره‌های رنگی در ۴ رنگ مختلف به همراه ظرف‌های کوچک (برای استیت ۱)</li>
+                    <li>سکه‌های دو رو با نمادهای A و a (برای استیت ۲)</li>
+                    <li>برگه‌های شجره‌نامه مگنتی خاندان هموفیلی و بروشورهای گروه‌های خونی (برای استیت ۳)</li>
+                    <li>برگه کار و جداول محاسباتی خزانه ژنی پروانه‌ها، گوسفندان و مالاریا (برای استیت ۴)</li>
+                    <li>کاغذ شطرنجی و ماژیک برای رسم نمودار توزیع فراوانی ذرت‌ها و پروانه‌ها</li>
+                </ul>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Smooth Active Sidebar Links
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            let currentSectionId = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 120) {
+                    currentSectionId = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentSectionId}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // --- State 1 Widget Code ---
+        function updateState1Widget() {
+            const length = parseInt(document.getElementById('codon-len').value);
+            document.getElementById('codon-len-val').innerText = length;
+            
+            const combinations = Math.pow(4, length);
+            const resultBox = document.getElementById('codon-result');
+            const container = document.getElementById('codon-container');
+            
+            container.innerHTML = '';
+            
+            let msg = `تعداد ترکیب‌های ممکن: ${combinations} حالت `;
+            if (combinations < 20) {
+                msg += `<span style="color:var(--important);">(کافی نیست! ${20 - combinations} آمینواسید بدون کد می‌مانند)</span>`;
+            } else {
+                msg += `<span style="color:var(--bio);">(کافی است - ${combinations - 20} ترکیب اضافی جهت افزونگی داریم)</span>`;
+            }
+            resultBox.innerHTML = msg;
+
+            // Generate some combinations to show
+            const letters = ['A', 'T', 'C', 'G'];
+            const allCodons = [];
+            
+            function generate(current, depth) {
+                if (depth === length) {
+                    allCodons.push(current);
+                    return;
+                }
+                for (let i = 0; i < 4; i++) {
+                    generate(current + letters[i], depth + 1);
+                }
+            }
+            generate('', 0);
+
+            // Cap the displayed list at 64 items for performance
+            const limit = Math.min(allCodons.length, 64);
+            for (let i = 0; i < limit; i++) {
+                const item = document.createElement('div');
+                item.className = 'codon-item';
+                item.innerText = allCodons[i];
+                container.appendChild(item);
+            }
+        }
+
+        // --- State 2 Widget Code ---
+        const activeState2Traits = { a: true, b: true, c: true, d: false };
+
+        function toggleState2Trait(trait) {
+            activeState2Traits[trait] = !activeState2Traits[trait];
+            const card = document.getElementById(`prob-${trait}`);
+            if (activeState2Traits[trait]) {
+                card.classList.add('active');
+            } else {
+                card.classList.remove('active');
+            }
+            updateState2Widget();
+        }
+
+        function updateState2Widget() {
+            let num = 1;
+            let den = 1;
+            let str = '';
+            
+            Object.keys(activeState2Traits).forEach(key => {
+                if (activeState2Traits[key]) {
+                    den *= 4;
+                    if (str !== '') str += ' &times; ';
+                    str += '1/4';
+                }
+            });
+
+            if (str === '') {
+                document.getElementById('state-2-eq').innerText = 'هیچ صفتی انتخاب نشده است (احتمال: 1)';
+            } else {
+                document.getElementById('state-2-eq').innerText = `${str} = 1/${den}`;
+            }
+        }
+
+        // --- State 3 Widget Code ---
+        function updateState3Widget() {
+            const geneCount = parseInt(document.getElementById('gene-count').value);
+            document.getElementById('gene-count-val').innerText = `${geneCount} ژن (${geneCount * 2} آلل)`;
+            
+            const container = document.getElementById('pascal-chart-container');
+            container.innerHTML = '';
+
+            // Pascal Row Calculation
+            const n = geneCount * 2;
+            const row = [];
+            
+            function factorial(num) {
+                if (num <= 1) return 1;
+                return num * factorial(num - 1);
+            }
+            
+            function combination(n, k) {
+                return factorial(n) / (factorial(k) * factorial(n - k));
+            }
+
+            for (let i = 0; i <= n; i++) {
+                row.push(combination(n, i));
+            }
+
+            const maxVal = Math.max(...row);
+
+            row.forEach((val, idx) => {
+                const heightPercent = (val / maxVal) * 100;
+                
+                const barContainer = document.createElement('div');
+                barContainer.className = 'chart-bar-container';
+
+                const barWrapper = document.createElement('div');
+                barWrapper.className = 'chart-bar-wrapper';
+
+                const bar = document.createElement('div');
+                bar.className = 'chart-bar';
+                
+                barWrapper.appendChild(bar);
+                barContainer.appendChild(barWrapper);
+
+                const label = document.createElement('div');
+                label.className = 'chart-label';
+                label.innerHTML = `<strong>${val}</strong><br><span style="font-size:0.65rem;">${idx} آلل</span>`;
+                barContainer.appendChild(label);
+
+                container.appendChild(barContainer);
+
+                // Set height after rendering to trigger transition animation
+                setTimeout(() => {
+                    bar.style.height = `${heightPercent}%`;
+                }, 50);
+            });
+        }
+
+        // --- State 4 Widget Code ---
+        function setSheepClimate(climate) {
+            if (climate === 'cold') {
+                document.getElementById('surv-ww').value = 1.0;
+                document.getElementById('surv-wW').value = 1.0;
+                document.getElementById('surv-w').value = 0.2;
+            } else {
+                document.getElementById('surv-ww').value = 0.2;
+                document.getElementById('surv-wW').value = 0.2;
+                document.getElementById('surv-w').value = 1.0;
+            }
+            runState4Widget();
+        }
+
+        function runState4Widget() {
+            const wWW = parseFloat(document.getElementById('surv-ww').value);
+            const wWw = parseFloat(document.getElementById('surv-wW').value);
+            const www = parseFloat(document.getElementById('surv-w').value);
+
+            // Starting population
+            // 36 WW, 48 Ww, 16 ww
+            let WW = 36 * wWW;
+            let Ww = 48 * wWw;
+            let ww = 16 * www;
+
+            let total = WW + Ww + ww;
+            if (total === 0) {
+                document.getElementById('sheep-result').innerText = 'تمامی جمعیت نابود شدند!';
+                return;
+            }
+
+            let p_new = ((WW * 2) + Ww) / (total * 2);
+            let q_new = 1 - p_new;
+
+            let p_percent = Math.round(p_new * 100);
+            let q_percent = 100 - p_percent;
+
+            document.getElementById('sheep-result').innerHTML = `فراوانی آلل پشمالو (W) به <strong style="color:var(--bio);">${p_percent}٪</strong> و آلل کم‌پشم (w) به <strong style="color:var(--important);">${q_percent}٪</strong> تغییر یافت. (کل جمعیت باقی‌مانده: ${Math.round(total)} گوسفند)`;
+        }
+
+        // Init All Widgets
+        updateState1Widget();
+        updateState2Widget();
+        updateState3Widget();
+        runState4Widget();
+    </script>
+</body>
+</html>
